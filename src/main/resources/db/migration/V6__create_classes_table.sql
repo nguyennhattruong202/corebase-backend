@@ -13,6 +13,7 @@ CREATE TABLE classes
     started_at DATE,
     ended_at   DATE
         CONSTRAINT check_class_ended_at CHECK (ended_at IS NULL OR ended_at >= started_at),
+    note       TEXT,
     created_at TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
