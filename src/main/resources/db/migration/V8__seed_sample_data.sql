@@ -9,8 +9,8 @@ VALUES ('a1000000-0000-0000-0000-000000000001', 'PVT', 'Phan Văn Trị',
 
 -- Teachers
 INSERT INTO teachers (id, full_name, gender, email, phone)
-VALUES ('b1000000-0000-0000-0000-000000000001', 'Nguyễn Nhật Trường', 'Nam', 'nhattruongnguyen202@gmail.com',
-        '0865761892');
+VALUES ('b1000000-0000-0000-0000-000000000001', 'Nguyễn Nhật Trường',
+        'MALE', 'nhattruongnguyen202@gmail.com', '0865761892');
 
 -- Classes
 INSERT INTO classes (name, type, method, status, campus_id, teacher_id)
