@@ -3,9 +3,11 @@ package com.truong.corebase.service;
 import com.truong.corebase.dto.response.CourseClassResponse;
 import com.truong.corebase.entity.Campus;
 import com.truong.corebase.entity.CourseClass;
+import com.truong.corebase.entity.Teacher;
 import com.truong.corebase.enums.ClassMethod;
 import com.truong.corebase.enums.ClassStatus;
 import com.truong.corebase.enums.ClassType;
+import com.truong.corebase.enums.Gender;
 import com.truong.corebase.repository.CourseClassRepository;
 import com.truong.corebase.service.implement.CourseClassServiceImpl;
 import org.junit.jupiter.api.DisplayName;
@@ -85,6 +87,12 @@ public class CourseClassServiceImplTest {
         campus.setCode("PVT");
         campus.setName("Phan Văn Trị");
 
+        Teacher teacher = new Teacher();
+        teacher.setId(UUID.randomUUID());
+        teacher.setFullName("Nguyễn Văn A");
+        teacher.setGender(Gender.MALE);
+        teacher.setEmail("nguyenvana@gmail.com");
+
         CourseClass courseClass = new CourseClass();
         courseClass.setId(UUID.randomUUID());
         courseClass.setName("PVT-Trial-Offline");
@@ -92,6 +100,7 @@ public class CourseClassServiceImplTest {
         courseClass.setMethod(ClassMethod.OFFLINE);
         courseClass.setStatus(ClassStatus.ACTIVE);
         courseClass.setCampus(campus);
+        courseClass.setTeacher(teacher);
         courseClass.setStartedAt(LocalDate.of(2026, 7, 26));
 
         return courseClass;

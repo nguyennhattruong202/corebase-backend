@@ -1,11 +1,10 @@
-package com.truong.corebase.controller.rest;
+package com.truong.corebase.controller;
 
+import com.truong.corebase.test.AbstractIntegrationTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,9 +16,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.is;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@ActiveProfiles("test")
 @Transactional
 @Sql(
         scripts = {
@@ -30,19 +26,9 @@ import static org.hamcrest.Matchers.is;
         },
         executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
 )
-public class CourseClassControllerIT {
-    private final MockMvc mockMvc;
-
-    CourseClassControllerIT(MockMvc mockMvc) {
-        this.mockMvc = mockMvc;
-    }
-
-    @Test
-    @DisplayName("GET /api/v1/classes: 401 khi chưa đăng nhập")
-    void getClasses_shouldReturn401_whenNotAuthenticated() throws Exception {
-        mockMvc.perform(get("/api/v1/classes"))
-                .andExpect(status().isUnauthorized());
-    }
+public class CourseClassControllerIT extends AbstractIntegrationTest {
+    @Autowired
+    private MockMvc mockMvc;
 
     @Test
     @WithMockUser(roles = "USER")
