@@ -23,9 +23,13 @@ springdoc:
   group-configs:
     - group: "user-api"
       display-name: "User Management APIs"
-      paths-to-match: "/api/users/**"
-      packages-to-scan: "com.truong.corebase.controller"
+      paths-to-match:
+        - "/api/users/**"
+      packages-to-scan:
+        - "com.truong.corebase.controller"
     - group: "admin-api"
       display-name: "Admin APIs"
-      paths-to-match: "/api/admin/**"
-      packages-to-scan: "com.truong.corebase.controller"
+      paths-to-match:
+        - "/api/admin/**"
+      packages-to-scan:
+        - "com.truong.corebase.controller"
